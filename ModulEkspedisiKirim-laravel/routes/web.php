@@ -1,0 +1,46 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EkspedisiController;
+use App\Http\Controllers\WilayahController;
+use Illuminate\Support\Facades\Route;
+
+// Publik: boleh dibuka tanpa login
+Route::get('/', [EkspedisiController::class, 'index'])->name('home');
+Route::get('/daftar-ekspedisi', [EkspedisiController::class, 'daftar'])->name('ekspedisi.daftar');
+Route::get('/wilayah-pengiriman', [WilayahController::class, 'index'])->name('wilayah.index');
+
+// Hanya untuk yang BELUM login (halaman login)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
+});
+
+// Hanya untuk yang SUDAH login
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Halaman khusus yang dijaga Gate
+    Route::get('/rekap-ekspedisi', [EkspedisiController::class, 'rekap'])
+        ->can('lihat-rekap')
+        ->name('ekspedisi.rekap');
+
+    // Di dalam auth: dibatasi lagi berdasarkan peran (admin dan staf)
+    Route::middleware('peran:admin,staf')->group(function () {
+        Route::post('/ekspedisi', [EkspedisiController::class, 'store'])->name('ekspedisi.store');
+
+        Route::get('/ekspedisi/{ekspedisi}/edit', [EkspedisiController::class, 'edit'])
+            ->name('ekspedisi.edit')
+            ->can('update', 'ekspedisi');
+
+        Route::put('/ekspedisi/{ekspedisi}', [EkspedisiController::class, 'update'])
+            ->name('ekspedisi.update')
+            ->can('update', 'ekspedisi');
+    });
+
+    // Hapus: hanya admin, dan Policy memeriksa status datanya
+    Route::delete('/ekspedisi/{ekspedisi}', [EkspedisiController::class, 'destroy'])
+        ->name('ekspedisi.destroy')
+        ->middleware('peran:admin')
+        ->can('delete', 'ekspedisi');
+});
