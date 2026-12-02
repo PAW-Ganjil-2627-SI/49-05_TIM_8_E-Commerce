@@ -3,12 +3,15 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\VoucherDiskonController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KursController;
 
 // Halaman utama diarahkan ke daftar voucher
 Route::get('/', fn () => redirect()->route('voucher.daftar'))->name('home');
 
 // Publik: daftar voucher boleh dibuka tanpa login
 Route::get('/voucher', [VoucherDiskonController::class, 'daftar'])->name('voucher.daftar');
+
+Route::get('/kurs', [KursController::class, 'index'])->name('kurs.index');
 
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
