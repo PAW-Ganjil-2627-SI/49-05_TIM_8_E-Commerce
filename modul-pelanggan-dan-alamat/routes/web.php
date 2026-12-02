@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\WilayahController;
 
 
 
@@ -18,6 +19,8 @@ Route::get('/tes-koneksi', function () {
 })->withoutMiddleware('web');
 
 Route::get('/daftar-pelanggan', [PelangganController::class, 'daftar'])->name('pelanggan.daftar');
+
+Route::get('/pelanggan/wilayah', [WilayahController::class, 'index']);
 
 Route::get('/pelanggan/create', [PelangganController::class, 'create'])->name('pelanggan.create');
 
@@ -77,6 +80,8 @@ Route::middleware('auth')->group(function () {
     ->middleware('auth')
     ->can('tambah-data')
     ->name('pelanggan.create');
+
+   
 
 });
 
