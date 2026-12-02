@@ -25,6 +25,9 @@
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->is('daftar-ekspedisi')]) href="{{ url('/daftar-ekspedisi') }}">Daftar Ekspedisi</a>
                     </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->is('wilayah-pengiriman')]) href="{{ route('wilayah.index') }}">Wilayah</a>
+                    </li>
                     @auth
                         @can('lihat-rekap')
                             <li class="nav-item">

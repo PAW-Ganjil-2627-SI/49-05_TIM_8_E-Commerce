@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EkspedisiController;
+use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
 // Publik: boleh dibuka tanpa login
 Route::get('/', [EkspedisiController::class, 'index'])->name('home');
 Route::get('/daftar-ekspedisi', [EkspedisiController::class, 'daftar'])->name('ekspedisi.daftar');
+Route::get('/wilayah-pengiriman', [WilayahController::class, 'index'])->name('wilayah.index');
 
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
