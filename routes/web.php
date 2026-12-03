@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BukuApiController;
 use App\Http\Controllers\EkspedisiController;
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KursController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\VoucherDiskonController;
@@ -14,6 +16,8 @@ Route::get('/daftar-ekspedisi', [EkspedisiController::class, 'daftar'])->name('e
 Route::get('/wilayah-pengiriman', [WilayahController::class, 'index'])->name('wilayah.index');
 Route::get('/voucher', [VoucherDiskonController::class, 'daftar'])->name('voucher.daftar');
 Route::get('/kurs', [KursController::class, 'index'])->name('kurs.index');
+Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog.index');
+Route::get('/katalog/api-buku', [BukuApiController::class, 'index'])->name('katalog.api-buku');
 
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
@@ -33,6 +37,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/voucher-rekap', [VoucherDiskonController::class, 'rekap'])
         ->can('lihat-rekap-voucher')
         ->name('voucher.rekap');
+
+    // Katalog (khusus admin)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/katalog/tambah', [KatalogController::class, 'create'])->name('katalog.create');
+        Route::post('/katalog', [KatalogController::class, 'store'])->name('katalog.store');
+        Route::get('/katalog/{id}/edit', [KatalogController::class, 'edit'])->name('katalog.edit');
+        Route::put('/katalog/{id}', [KatalogController::class, 'update'])->name('katalog.update');
+        Route::delete('/katalog/{id}', [KatalogController::class, 'destroy'])->name('katalog.destroy');
+    });
 
     // Ekspedisi (admin dan staf)
     Route::middleware('peran:admin,staf')->group(function () {

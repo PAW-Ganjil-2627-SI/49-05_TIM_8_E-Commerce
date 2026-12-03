@@ -16,7 +16,6 @@ return new class extends Migration
             $table->unsignedInteger('minimum_spend')->default(0);
             $table->date('berlaku');
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
-            // tidak ada timestamps(), karena model memakai $timestamps = false
         });
     }
 
