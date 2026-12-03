@@ -13,7 +13,8 @@
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">Toko Online UMKM</a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -28,14 +29,26 @@
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->is('wilayah-pengiriman')]) href="{{ route('wilayah.index') }}">Wilayah</a>
                     </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('voucher.daftar', 'voucher.create', 'voucher.edit')]) href="{{ route('voucher.daftar') }}">Daftar Voucher</a>
+                    </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('kurs.index')]) href="{{ route('kurs.index') }}">Kurs</a>
+                    </li>
+
                     @auth
                         @can('lihat-rekap')
                             <li class="nav-item">
-                                <a @class(['nav-link', 'active' => request()->is('rekap-ekspedisi')]) href="{{ route('ekspedisi.rekap') }}">Rekap</a>
+                                <a @class(['nav-link', 'active' => request()->is('rekap-ekspedisi')]) href="{{ route('ekspedisi.rekap') }}">Rekap Ekspedisi</a>
+                            </li>
+                        @endcan
+                        @can('lihat-rekap-voucher')
+                            <li class="nav-item">
+                                <a @class(['nav-link', 'active' => request()->routeIs('voucher.rekap')]) href="{{ route('voucher.rekap') }}">Rekap Voucher</a>
                             </li>
                         @endcan
                         <li class="nav-item">
-                            <form action="{{ route('logout') }}" method="POST">
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
                                 @csrf
                                 <button type="submit" class="nav-link btn btn-link text-decoration-none text-light">
                                     Logout ({{ Auth::user()->username }} - {{ Auth::user()->role }})
@@ -44,7 +57,7 @@
                         </li>
                     @else
                         <li class="nav-item">
-                            <a @class(['nav-link', 'active' => request()->is('login')]) href="{{ route('login') }}">Login</a>
+                            <a @class(['nav-link', 'active' => request()->routeIs('login')]) href="{{ route('login') }}">Login</a>
                         </li>
                     @endauth
                 </ul>
