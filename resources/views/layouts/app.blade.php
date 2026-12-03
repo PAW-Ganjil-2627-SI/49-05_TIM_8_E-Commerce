@@ -23,8 +23,7 @@
                         <a @class(['nav-link', 'active' => request()->is('daftar-ekspedisi')]) href="{{ route('ekspedisi.daftar') }}">Daftar Ekspedisi</a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('pelanggan.index') }}">Daftar Pelanggan</a>
-                    </li>
+                        <a  @class(['nav-link', 'active' => request()->is('daftar-pelanggan')]) href="{{ route('pelanggan.index') }}">Daftar Pelanggan</a>  
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->is('wilayah-pengiriman')]) href="{{ route('wilayah.index') }}">Wilayah</a>
                     </li>
