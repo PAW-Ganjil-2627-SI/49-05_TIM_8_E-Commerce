@@ -16,7 +16,6 @@
             <a href="#form-ekspedisi" class="btn btn-success px-4 py-2">Tambah Ekspedisi</a>
         @endcan
         <a href="{{ route('ekspedisi.daftar') }}" class="btn btn-outline-success px-4 py-2">Lihat Daftar</a>
-        <a href="{{ route('pelanggan.index') }}">Daftar Pelanggan</a>S
     </div>
 </section>
 
