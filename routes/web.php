@@ -10,14 +10,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [EkspedisiController::class, 'index'])->name('home');
 Route::get('/daftar-ekspedisi', [EkspedisiController::class, 'daftar'])->name('ekspedisi.daftar');
 Route::get('/wilayah-pengiriman', [WilayahController::class, 'index'])->name('wilayah.index');
-// Modul pelanggan dan alamat
-Route::get('/daftar-pelanggan', [PelangganController::class, 'daftar'])->name('pelanggan.daftar');
-Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
-Route::get('/pelanggan/create', [PelangganController::class, 'create'])->name('pelanggan.create');
-Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
-Route::get('/pelanggan/{pelanggan}/edit', [PelangganController::class, 'edit'])->name('pelanggan.edit');
-Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])->name('pelanggan.update');
-Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
 
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
@@ -52,4 +44,23 @@ Route::middleware('auth')->group(function () {
         ->name('ekspedisi.destroy')
         ->middleware('peran:admin')
         ->can('delete', 'ekspedisi');
+
+        // Modul pelanggan dan alamat (wajib login)
+    // Admin dan staf: hanya melihat
+    Route::get('/daftar-pelanggan', [PelangganController::class, 'daftar'])->name('pelanggan.daftar');
+    Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
+
+    // Tambah, ubah, hapus: hanya admin
+    Route::middleware('peran:admin')->group(function () {
+        Route::get('/pelanggan/create', [PelangganController::class, 'create'])->name('pelanggan.create');
+        Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
+        Route::get('/pelanggan/{pelanggan}/edit', [PelangganController::class, 'edit'])->name('pelanggan.edit');
+        Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])->name('pelanggan.update');
+        Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
+    });
+    
+    // Hapus: hanya admin
+    Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])
+        ->middleware('peran:admin')
+        ->name('pelanggan.destroy');
 });
