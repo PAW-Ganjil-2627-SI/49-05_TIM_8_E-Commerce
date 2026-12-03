@@ -14,6 +14,7 @@
             <div class="navbar-nav ms-auto">
                  <a class="nav-link active" href="{{ route('pelanggan.daftar') }}">Daftar Pelanggan</a>
                  <a class="nav-link" href="{{ url('/pelanggan/wilayah') }}">Wilayah</a>
+                 <a href="{{ route('ekspedisi.index') }}">Daftar Ekspedisi</a>
             </div>
         </div>
     </nav>
