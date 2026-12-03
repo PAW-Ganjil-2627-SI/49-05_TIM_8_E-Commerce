@@ -20,6 +20,10 @@ class DatabaseSeeder extends Seeder
             'role' => 'staf',
         ]);
 
-         $this->call(EkspedisiSeeder::class);
+         $this->call([
+            EkspedisiSeeder::class,
+            PelangganSeeder::class,
+         ]);
+
     }
 }
