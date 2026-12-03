@@ -23,7 +23,9 @@ class DatabaseSeeder extends Seeder
          $this->call([
             EkspedisiSeeder::class,
             PelangganSeeder::class,
+            VoucherSeeder::class,
          ]);
+        
 
     }
 }
