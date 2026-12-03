@@ -1,0 +1,37 @@
+body {
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif;
+  background-color: whitesmoke;
+}
+
+.navbar-tema {
+  background-color: darkslategray;
+}
+
+.kotak-konten {
+  padding: 20px;
+  border: 1px solid gray;
+  margin-top: 20px;
+  background-color: white;
+}
+
+.judul-halaman {
+  color: darkslategray;
+}
+
+.tabel-tema th,
+.tabel-pelanggan th {
+  background-color: darkslategray !important;
+  color: white;
+}
+
+.hero {
+  background-color: white;
+  padding: 50px 0;
+  border-bottom: 1px solid gray;
+}
+
+.hero h1,
+main h1 {
+  color: darkslategray;
+}
