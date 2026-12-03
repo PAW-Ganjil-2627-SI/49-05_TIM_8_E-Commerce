@@ -12,10 +12,8 @@
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">Toko Online UMKM</a> 
             <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ route('ekspedisi.daftar') }}">Daftar Ekspedisi</a>
                  <a class="nav-link active" href="{{ route('pelanggan.daftar') }}">Daftar Pelanggan</a>
-                 <a class="nav-link" href="{{ url('/pelanggan/wilayah') }}">Wilayah</a>
-                 <a class="nav-link" href="{{ route('ekspedisi.daftar') }}">Daftar Ekspedisi</a>
-                <a class="nav-link active" href="{{ route('pelanggan.daftar') }}">Daftar Pelanggan</a>
                  <a class="nav-link" href="{{ route('ekspedisi.rekap') }}">Rekap</a>
                  <a class="nav-link" href="{{ route('wilayah.index') }}">Wilayah</a>
             </div>
