@@ -20,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
         // Daftarkan Policy secara eksplisit (model VoucherDiskon -> VoucherDiskonPolicy)
         Gate::policy(VoucherDiskon::class, VoucherDiskonPolicy::class);
 
-        // Gate: hanya admin yang boleh melihat rekap voucher
+        // Gate: hanya admin yang boleh melihat rekap
         Gate::define('lihat-rekap-voucher', fn (User $user) => $user->hasRole('admin'));
+        Gate::define('lihat-rekap', fn (User $user) => $user->hasRole('admin'));
     }
 }

@@ -11,9 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Alias 'role' dipakai di routes/web.php, contoh: role:admin,kasir
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
+            'peran' => \App\Http\Middleware\CekPeran::class,
         ]);
 
         // Tamu yang membuka halaman wajib-login diarahkan ke halaman login
