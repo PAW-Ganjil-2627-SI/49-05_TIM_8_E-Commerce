@@ -12,8 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
             'peran' => \App\Http\Middleware\CekPeran::class,
         ]);
+
+        // Tamu yang membuka halaman wajib-login diarahkan ke halaman login
         $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
