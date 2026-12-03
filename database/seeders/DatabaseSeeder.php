@@ -19,5 +19,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('staf123'),
             'role' => 'staf',
         ]);
+
+         $this->call(EkspedisiSeeder::class);
     }
 }
