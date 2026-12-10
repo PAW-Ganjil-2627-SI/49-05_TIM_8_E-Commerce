@@ -30,7 +30,7 @@
                         <a @class(['nav-link', 'active' => request()->is('wilayah-pengiriman')]) href="{{ route('wilayah.index') }}">Wilayah</a>
                     </li>
                     <li class="nav-item">
-                        <a @class(['nav-link', 'active' => request()->routeIs('voucher.daftar', 'voucher.create', 'voucher.edit')]) href="{{ route('voucher.daftar') }}">Daftar Voucher</a>
+                        <a @class(['nav-link', 'active' => request()->Is('voucher-daftar')]) href="{{ route('voucher.daftar') }}">Daftar Voucher</a>
                     </li>
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('kurs.index')]) href="{{ route('kurs.index') }}">Kurs</a>
