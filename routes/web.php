@@ -96,3 +96,8 @@ Route::middleware('auth')->group(function () {
         ->name('voucher.destroy')
         ->middleware('role:admin');
 });
+
+// Endpoint API JSON publik (tanpa login)
+Route::get('/api/katalog', function () {
+    return \App\Models\KatalogProduk::all();
+});
