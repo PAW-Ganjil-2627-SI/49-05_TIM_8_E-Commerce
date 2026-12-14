@@ -21,6 +21,12 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('katalog.index', 'katalog.create', 'katalog.edit')]) href="{{ route('katalog.index') }}">Katalog Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('katalog.api-buku')]) href="{{ route('katalog.api-buku') }}">Katalog Buku</a>
+                    </li>
+                    <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->is('daftar-ekspedisi')]) href="{{ route('ekspedisi.daftar') }}">Daftar Ekspedisi</a>
                     </li>
                     <li class="nav-item">
