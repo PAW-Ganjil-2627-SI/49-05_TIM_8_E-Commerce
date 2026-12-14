@@ -83,3 +83,8 @@ Route::middleware('auth')->group(function () {
         ->name('voucher.destroy')
         ->middleware('role:admin');
 });
+
+Route::get('/api/ekspedisi', function () {
+    return \App\Models\Ekspedisi::query()
+        ->get(['kode', 'nama', 'layanan', 'zona', 'estimasi', 'biaya', 'status']);
+});
